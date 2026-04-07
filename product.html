@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm - ONLYFANS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS đồng bộ với phong cách hiện đại của bạn */
+        #prodetails { display: flex; gap: 40px; margin-top: 40px; padding-bottom: 60px; }
+        .single-pro-image { width: 40%; }
+        .main-img-wrapper { border: 1px solid #eee; border-radius: 10px; overflow: hidden; background: #fff; }
+        .small-img-group { display: flex; justify-content: space-between; margin-top: 10px; gap: 10px; }
+        .small-img-col { flex: 1; cursor: pointer; border: 1px solid #ddd; border-radius: 5px; overflow: hidden; }
+        .small-img-col:hover { border-color: #088178; }
+        
+        .single-pro-details { width: 55%; }
+        .single-pro-details h6 { padding: 20px 0 10px 0; font-size: 14px; color: #666; text-transform: uppercase; }
+        .single-pro-details h4 { font-size: 28px; margin-bottom: 15px; color: #222; }
+        .single-pro-details h2 { font-size: 32px; color: #088178; font-weight: 700; margin-bottom: 20px; }
+        
+        .purchase-box { display: flex; align-items: center; gap: 15px; margin: 25px 0; }
+        .purchase-box input { width: 70px; height: 50px; text-align: center; font-size: 18px; border: 1px solid #ddd; border-radius: 5px; outline: none; }
+        .btn-add { background: #088178; color: white; padding: 15px 40px; border: none; cursor: pointer; font-weight: 700; border-radius: 5px; transition: 0.3s; font-size: 16px; }
+        .btn-add:hover { background: #066a63; transform: translateY(-2px); }
+        
+        .product-description { margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; }
+        .product-description h4 { font-size: 20px; margin-bottom: 15px; color: #333; }
+        .product-description p { line-height: 1.7; color: #555; margin-bottom: 20px; }
+        #productSpecs { padding-left: 20px; list-style-type: square; }
+        #productSpecs li { margin-bottom: 10px; color: #444; font-size: 15px; }
+
+        @media (max-width: 799px) {
+            #prodetails { flex-direction: column; }
+            .single-pro-image, .single-pro-details { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo-container">
+            <img src="quat-removebg-preview.png" alt="Logo" class="site-logo">
+            <div class="logo">ONLYFANS</div>
+        </a>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="quat-dung.html">Quạt đứng</a></li>
+                <li><a href="quat-hien-dai.html">Quạt hiện đại</a></li>
+                <li><a href="san-pham-moi.html">Sản phẩm mới</a></li>
+                <li><a href="khuyen-mai.html">Khuyến mãi</a></li>
+            </ul>
+        </nav>
+        <div class="cart" onclick="window.location.href='cart.html'" style="cursor:pointer">
+            <i class="fa-solid fa-basket-shopping"></i>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="prodetails">
+            <div class="single-pro-image">
+                <div class="main-img-wrapper">
+                    <img src="" width="100%" id="MainImg">
+                </div>
+                <div class="small-img-group">
+                    <div class="small-img-col"><img src="" width="100%" class="small-img"></div>
+                    <div class="small-img-col"><img src="quatdungASIA.jpeg" width="100%" class="small-img"></div>
+                    <div class="small-img-col"><img src="quat-thong-minh.webp" width="100%" class="small-img"></div>
+                    <div class="small-img-col"><img src="quat-tran.jpeg" width="100%" class="small-img"></div>
+                </div>
+            </div>
+
+            <div class="single-pro-details">
+                <h6 id="categoryPath">Trang chủ / Danh mục</h6>
+                <h4 id="productName">Đang tải tên sản phẩm...</h4>
+                <h2 id="productPrice">0đ</h2>
+                
+                <select id="variant" style="padding: 10px; width: 200px; border-radius: 5px; margin-bottom: 20px;">
+                    <option>Chọn phiên bản</option>
+                    <option>Tiêu chuẩn (Standard)</option>
+                    <option>Cao cấp (Pro)</option>
+                </select>
+
+                <div class="purchase-box">
+                    <input type="number" value="1" min="1" id="quantity">
+                    <button class="btn-add">THÊM VÀO GIỎ HÀNG</button>
+                </div>
+
+                <div class="product-description">
+                    <h4>Mô tả sản phẩm</h4>
+                    <p id="productDesc"></p>
+                    <h4>Thông số kỹ thuật</h4>
+                    <ul id="productSpecs"></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 ONLYFANS - Chuyên gia làm mát không gian sống.</p>
+    </footer>
+
+    <script>
+        const productDatabase = {
+            // SẢN PHẨM MỚI (1-8)
+            "1": { name: "Quạt Tháp Midea Premium", price: "2.500.000đ", img: "quatthapdieuhoa Midea...jpeg", cat: "Sản phẩm mới", desc: "Công nghệ Silent & Touch độc quyền, vận hành siêu tĩnh lặng dưới 30dB.", specs: ["Công suất: 45W", "12 cấp độ gió", "Hẹn giờ 8 tiếng", "Màn hình cảm ứng"] },
+            "2": { name: "Quạt Tích Điện Gen 3", price: "1.200.000đ", img: "quattichdien.jpeg", cat: "Sản phẩm mới", desc: "Pin Lithium thế hệ mới dung lượng cao, dùng liên tục 24h.", specs: ["Dung lượng: 10.000mAh", "Cổng sạc: USB-C", "3 cấp độ gió", "Đèn LED tích hợp"] },
+            "3": { name: "Quạt Thông Minh Xiaomi", price: "1.850.000đ", img: "quat-thong-minh.webp", cat: "Sản phẩm mới", desc: "Điều khiển qua app Mi Home, mô phỏng luồng gió tự nhiên dịu nhẹ.", specs: ["Kết nối Wi-Fi 2.4GHz", "Động cơ DC không chổi than", "Góc quay 140 độ", "Độ ồn cực thấp"] },
+            "4": { name: "Quạt Mini Tích Điện", price: "350.000đ", img: "quattichdien mini.jpeg", cat: "Sản phẩm mới", desc: "Thiết kế nhỏ gọn, cầm tay tiện lợi cho dân văn phòng hoặc đi du lịch.", specs: ["Nặng: 200g", "Pin: 2000mAh", "Thời gian sạc: 2h"] },
+            "5": { name: "Quạt Đứng Gen 4 Pro", price: "1.550.000đ", img: "quat-dyson.jpeg", cat: "Sản phẩm mới", desc: "Phiên bản nâng cấp với cảm biến nhiệt độ tự điều chỉnh tốc độ gió.", specs: ["Công nghệ Inverter", "Màn hình LED hiển thị", "Cảm biến AI", "Điều khiển từ xa"] },
+            "6": { name: "Quạt Tháp Không Cánh", price: "3.200.000đ", img: "quatkhongcanh.webp", cat: "Sản phẩm mới", desc: "An toàn tuyệt đối cho trẻ nhỏ, tích hợp màng lọc không khí HEPA.", specs: ["Lọc bụi PM2.5", "Góc quay 90 độ", "Chế độ ngủ đêm", "Vệ sinh dễ dàng"] },
+            "7": { name: "Quạt Tích Điện Siêu Bền", price: "1.850.000đ", img: "quat-tich-dien-sieu-ben.jpeg", cat: "Sản phẩm mới", desc: "Khung thép chống va đập, phù hợp cho công trình hoặc dã ngoại.", specs: ["Chống nước IPX4", "Pin: 15.000mAh", "Cánh kim loại", "Sạc nhanh 18W"] },
+            "8": { name: "Quạt Hơi Nước Cầm Tay", price: "450.000đ", img: "quat-hoi-nuoc-cam-tay.jpeg", cat: "Sản phẩm mới", desc: "Phun sương Nano siêu mịn giúp hạ nhiệt nhanh trong mùa hè.", specs: ["Bình nước 50ml", "Phun sương 3 chế độ", "Sạc Micro USB", "Đèn nền LED"] },
+
+            // QUẠT ĐỨNG (9-14)
+            "9": { name: "Quạt đứng Asia A16001", price: "1.110.000đ", img: "quatdungASIA.jpeg", cat: "Quạt đứng", desc: "Dòng quạt quốc dân siêu bền, động cơ chạy ổn định trên 10 năm.", specs: ["Sải cánh 40cm", "Lưu lượng gió 70m3/phút", "Cầu chì chống cháy", "3 tốc độ"] },
+            "10": { name: "Quạt đứng Panasonic F409K", price: "1.590.000đ", img: "quatdung PANASONIC F409K.jpeg", cat: "Quạt đứng", desc: "Thương hiệu Nhật Bản, động cơ bạc đạn không cần tra dầu.", specs: ["Hẹn giờ 6 tiếng", "Sản xuất: Malaysia", "Remote đi kèm", "Màu sắc: Xanh/Be"] },
+            "11": { name: "Quạt đứng Mitsubishi", price: "3.490.000đ", img: "quatdung Mitsubishi.jpeg", cat: "Quạt đứng", desc: "Thiết kế 5 cánh cắt gió mịn, vận hành êm ái lý tưởng cho phòng ngủ.", specs: ["Động cơ DC tiết kiệm điện", "Đèn ngủ 3 mức", "Nhựa kháng khuẩn", "Tiết kiệm 70% điện"] },
+            "12": { name: "Quạt đứng Senko DTS1607", price: "490.000đ", img: "quat-dung-senko.jpeg", cat: "Quạt đứng", desc: "Lựa chọn kinh tế, bền bỉ và dễ dàng thay thế linh kiện.", specs: ["Thân sắt tĩnh điện", "Công suất 65W", "5 cánh quạt", "Bảo hành 12 tháng"] },
+            "13": { name: "Quạt đứng Toshiba F-LSA10", price: "1.250.000đ", img: "quat-dung-toshiba.jpeg", cat: "Quạt đứng", desc: "Giao diện hiện đại, nút bấm cảm ứng và hiển thị LED ẩn.", specs: ["8 tốc độ gió", "Chế độ gió ngủ", "Hẹn giờ tắt/mở", "Cánh quạt 5 lá"] },
+            "14": { name: "Quạt đứng Midea FS40", price: "890.000đ", img: "quat-dung-Midea-FS40.jpeg", cat: "Quạt đứng", desc: "Thiết kế thanh lịch, phù hợp mọi không gian nội thất.", specs: ["Điều chỉnh độ cao", "Nhựa ABS cao cấp", "Vận hành cực êm", "3 chế độ gió"] },
+
+            // QUẠT HIỆN ĐẠI (15-19)
+            "15": { name: "Quạt Tháp Điều Hoà", price: "5.200.000đ", img: "quatthapdieuhoa Midea...jpeg", cat: "Quạt hiện đại", desc: "Hệ thống làm mát bằng hơi nước đá, lọc ion âm khử mùi.", specs: ["Khay chứa đá 2L", "Lọc ion âm", "Kết nối Bluetooth", "Công suất 150W"] },
+            "16": { name: "Quạt Thông Minh Smart Wood", price: "7.500.000đ", img: "quat-thong-minh.webp", cat: "Quạt hiện đại", desc: "Sử dụng gỗ sồi thật, tích hợp cảm biến nhận diện người dùng.", specs: ["Gỗ sồi cao cấp", "Cảm biến chuyển động", "Bản giới hạn", "Smart Home Ready"] },
+            "17": { name: "Quạt không cánh Dyson", price: "2.890.000đ", img: "quat-dyson.jpeg", cat: "Quạt hiện đại", desc: "Công nghệ khuếch đại luồng gió Air Multiplier mạnh mẽ.", specs: ["An toàn tuyệt đối", "10 cấp độ gió", "Lọc bụi mịn", "Thiết kế sang trọng"] },
+            "18": { name: "Quạt trần KDK V60WK", price: "4.150.000đ", img: "quat-tran.jpeg", cat: "Quạt hiện đại", desc: "Cảm biến nhiệt độ tự động điều chỉnh tốc độ cánh.", specs: ["5 cánh 3D", "Chế độ Yuragi", "Bảo hành 36 tháng", "Sản xuất: Nhật Bản"] },
+            "19": { name: "Quạt Lọc Không Khí Ultty", price: "6.999.000đ", img: "quat-loc-khong-khi.jpeg", cat: "Quạt hiện đại", desc: "Kết hợp quạt làm mát và máy khử khuẩn tia UV-C cao cấp.", specs: ["Khử khuẩn UV-C", "Lọc HEPA H13", "Màn hình chất lượng khí", "Độ ồn <45dB"] },
+
+            // KHUYẾN MÃI (20-23)
+            "20": { name: "Quạt Đứng Luxury (Combo)", price: "1.250.000đ", img: "quatdungASIA.jpeg", cat: "Khuyến mãi", desc: "Chương trình Mua 1 Tặng 1: Tặng kèm quạt mini trị giá 200k.", specs: ["🎁 Tặng Quạt Mini", "Động cơ đồng 100%", "Bảo hành 24 tháng", "Tiêu chuẩn xuất khẩu"] },
+            "21": { name: "Quạt Tháp Thông Minh (Combo)", price: "2.800.000đ", img: "quatthapdieuhoa Midea...jpeg", cat: "Khuyến mãi", desc: "Ưu đãi mua 1 tặng 1: Tặng ngay máy phun sương cấp ẩm chuyên dụng.", specs: ["🎁 Tặng Máy Phun Sương", "Điều khiển cảm ứng", "Góc quay 120 độ", "Hẹn giờ thông minh"] },
+            "22": { name: "Quạt Tích Điện Gen 3 (Combo)", price: "1.500.000đ", img: "quat-tich-dien-sieu-ben.jpeg", cat: "Khuyến mãi", desc: "Gói combo dã ngoại: Tặng pin dự phòng 10.000mAh đi kèm.", specs: ["🎁 Tặng Pin Dự Phòng", "Vỏ chống va đập", "Pin dùng 24-30h", "Sạc nhanh Type-C"] },
+            "23": { name: "Quạt Trần Inverter (Combo)", price: "4.500.000đ", img: "quat-tran.jpeg", cat: "Khuyến mãi", desc: "Tặng gói lắp đặt miễn phí tại nhà cho khách hàng nội thành.", specs: ["🛠️ Miễn phí lắp đặt", "Động cơ Inverter", "Cánh 3D siêu mát", "Remote đa năng"] }
+        };
+
+        // 1. Lấy ID từ URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const pid = urlParams.get('id');
+
+        // 2. Đổ dữ liệu vào trang
+        if (pid && productDatabase[pid]) {
+            const data = productDatabase[pid];
+            document.getElementById('productName').innerText = data.name;
+            document.getElementById('productPrice').innerText = data.price;
+            document.getElementById('productDesc').innerText = data.desc;
+            document.getElementById('categoryPath').innerText = "Trang chủ / " + data.cat;
+            document.getElementById('MainImg').src = data.img;
+            document.getElementsByClassName('small-img')[0].src = data.img;
+            document.title = data.name + " - ONLYFANS";
+
+            const specsList = document.getElementById('productSpecs');
+            data.specs.forEach(s => {
+                let li = document.createElement('li');
+                li.innerText = s;
+                specsList.appendChild(li);
+            });
+        } else {
+            document.querySelector('.container').innerHTML = "<h2 style='text-align:center; padding:100px;'>Sản phẩm không tồn tại!</h2>";
+        }
+
+        // 3. Hiệu ứng đổi ảnh nhỏ
+        const smallimgs = document.getElementsByClassName("small-img");
+        for (let i = 0; i < smallimgs.length; i++) {
+            smallimgs[i].onclick = function() {
+                document.getElementById("MainImg").src = this.src;
+            }
+        }
+
+        // 4. Xử lý Giỏ hàng (LocalStorage)
+        document.querySelector('.btn-add').onclick = function() {
+            const qty = parseInt(document.getElementById('quantity').value);
+            const product = productDatabase[pid];
+            if (product) {
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const idx = cart.findIndex(item => item.id === pid);
+                
+                if (idx > -1) {
+                    cart[idx].quantity += qty;
+                } else {
+                    cart.push({ id: pid, name: product.name, price: product.price, img: product.img, quantity: qty });
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                alert('Thành công! Sản phẩm đã được thêm vào giỏ hàng.');
+                window.location.href = 'cart.html';
+            }
+        };
+    </script>
+</body>
+</html>

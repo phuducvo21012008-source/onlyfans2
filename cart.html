@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - ONLYFANS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cart-container { padding: 40px 0; min-height: 60vh; }
+        .cart-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 30px; }
+        .cart-table thead { border: 1px solid #e2e9e1; border-left: none; border-right: none; }
+        .cart-table thead td { font-weight: 700; text-transform: uppercase; font-size: 13px; padding: 18px 0; }
+        .cart-table tbody td { padding-top: 15px; }
+        .cart-table tbody img { width: 70px; border-radius: 5px; }
+        .cart-table tbody i { color: #e74c3c; cursor: pointer; }
+        
+        .cart-summary { display: flex; justify-content: flex-end; border-top: 2px solid #eee; padding-top: 20px; }
+        .summary-box { width: 300px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 18px; }
+        .total-price { color: #088178; font-weight: 700; font-size: 24px; }
+        .checkout-btn { width: 100%; background: #088178; color: white; padding: 15px; border: none; border-radius: 5px; font-weight: 700; cursor: pointer; margin-top: 15px; }
+        
+        .empty-cart { text-align: center; padding: 50px; display: none; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo-container">
+            <img src="quat-removebg-preview.png" alt="Logo" class="site-logo">
+            <div class="logo">ONLYFANS</div>
+        </a>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="quat-dung.html">Quạt đứng</a></li>
+                <li><a href="quat-hien-dai.html">Quạt hiện đại</a></li>
+                <li><a href="san-pham-moi.html">Sản phẩm mới</a></li>
+                <li><a href="khuyen-mai.html">Khuyến mãi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container cart-container">
+        <h2>Giỏ hàng của bạn</h2>
+        
+        <div id="cart-content">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <td>Xóa</td>
+                        <td>Hình ảnh</td>
+                        <td>Sản phẩm</td>
+                        <td>Giá</td>
+                        <td>Số lượng</td>
+                        <td>Tổng</td>
+                    </tr>
+                </thead>
+                <tbody id="cart-items">
+                    </tbody>
+            </table>
+
+            <div class="cart-summary">
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Tổng tiền:</span>
+                        <span id="final-total" class="total-price">0đ</span>
+                    </div>
+                    <button class="checkout-btn">TIẾN HÀNH THANH TOÁN</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="empty-msg" class="empty-cart">
+            <i class="fa-solid fa-basket-shopping" style="font-size: 60px; color: #ccc;"></i>
+            <h3>Giỏ hàng đang trống!</h3>
+            <a href="index.html" style="color: #088178;">Quay lại mua sắm ngay</a>
+        </div>
+    </main>
+
+    <script>
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cart-items');
+            const contentDiv = document.getElementById('cart-content');
+            const emptyMsg = document.getElementById('empty-msg');
+            
+            if (cart.length === 0) {
+                contentDiv.style.display = 'none';
+                emptyMsg.style.display = 'block';
+                return;
+            }
+
+            container.innerHTML = '';
+            let totalAll = 0;
+
+            cart.forEach((item, index) => {
+                const priceNum = parseInt(item.price.replace(/\./g, ''));
+                const subtotal = priceNum * item.quantity;
+                totalAll += subtotal;
+
+                container.innerHTML += `
+                    <tr>
+                        <td><i class="fa-regular fa-circle-xmark" onclick="removeItem(${index})"></i></td>
+                        <td><img src="${item.img}" alt=""></td>
+                        <td>${item.name}</td>
+                        <td>${item.price}</td>
+                        <td>${item.quantity}</td>
+                        <td>${subtotal.toLocaleString('vi-VN')}đ</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('final-total').innerText = totalAll.toLocaleString('vi-VN') + 'đ';
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cart'));
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        // Chạy khi trang tải xong
+        renderCart();
+    </script>
+</body>
+</html>
